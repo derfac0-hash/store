@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سُطور — ورقة بلا ضوضاء</title>
+  <style>
+    :root, [data-theme="sepia"] {
+      --bg: #f3eadc; --paper: #f8f2e7; --ink: #2f261d; --muted: #7c6d5c;
+      --accent: #9c6221; --line: rgba(47, 38, 29, 0.14); --active-bg: rgba(156, 98, 33, 0.08);
+    }
+    [data-theme="day"] {
+      --bg: #faf7f2; --paper: #ffffff; --ink: #25221e; --muted: #6e675f;
+      --accent: #a6722a; --line: rgba(37, 34, 30, 0.12); --active-bg: rgba(166, 114, 42, 0.08);
+    }
+    [data-theme="sage"] {
+      --bg: #e7ede7; --paper: #f0f4f0; --ink: #1f2d24; --muted: #586c5e;
+      --accent: #3d7a5a; --line: rgba(31, 45, 36, 0.14); --active-bg: rgba(61, 122, 90, 0.08);
+    }
+    [data-theme="lavender"] {
+      --bg: #ece9f2; --paper: #f4f2f8; --ink: #272333; --muted: #645d78;
+      --accent: #6c569c; --line: rgba(39, 35, 51, 0.14); --active-bg: rgba(108, 86, 156, 0.08);
+    }
+    [data-theme="amber-sand"] {
+      --bg: #ead9be; --paper: #f3e6cf; --ink: #352414; --muted: #7a5c3e;
+      --accent: #b5651d; --line: rgba(53, 36, 20, 0.15); --active-bg: rgba(181, 101, 29, 0.11);
+    }
+    [data-theme="terracotta-warm"] {
+      --bg: #ebd4c6; --paper: #f4e2d7; --ink: #362018; --muted: #7a5243;
+      --accent: #b85a3a; --line: rgba(54, 32, 24, 0.15); --active-bg: rgba(184, 90, 58, 0.11);
+    }
+    [data-theme="night"] {
+      --bg: #1b1b1f; --paper: #222227; --ink: #ebe5d8; --muted: #9f988c;
+      --accent: #d4a359; --line: rgba(235, 229, 216, 0.14); --active-bg: rgba(212, 163, 89, 0.12);
+    }
+    [data-theme="forest-night"] {
+      --bg: #151f1b; --paper: #1b2722; --ink: #e0eae4; --muted: #8ea398;
+      --accent: #63b08b; --line: rgba(224, 234, 228, 0.14); --active-bg: rgba(99, 176, 139, 0.12);
+    }
+    [data-theme="espresso-dark"] {
+      --bg: #16110e; --paper: #201814; --ink: #eadbc8; --muted: #a6917c;
+      --accent: #cf8f4a; --line: rgba(234, 219, 200, 0.14); --active-bg: rgba(207, 143, 74, 0.13);
+    }
+    [data-theme="cocoa-ember"] {
+      --bg: #1c1210; --paper: #271916; --ink: #eed9cf; --muted: #ad8d80;
+      --accent: #d97a54; --line: rgba(238, 217, 207, 0.14); --active-bg: rgba(217, 122, 84, 0.13);
+    }
+    [data-theme="plum-velvet"] {
+      --bg: #18131d; --paper: #221b29; --ink: #e6dcf0; --muted: #9c8eab;
+      --accent: #b68bd6; --line: rgba(230, 220, 240, 0.14); --active-bg: rgba(182, 139, 214, 0.13);
+    }
+    [data-theme="obsidian-gold"] {
+      --bg: #12110f; --paper: #1a1815; --ink: #e8dec8; --muted: #9c917c;
+      --accent: #c9a24b; --line: rgba(232, 222, 200, 0.14); --active-bg: rgba(201, 162, 75, 0.13);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: Georgia, "Traditional Arabic", serif;
+      line-height: 2; -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 19px; font-weight: 700; }
+    .top-actions { display: flex; gap: 8px; }
+    button, select, input[type="number"] {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px; color: var(--ink); background: var(--paper);
+      border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    }
+    .popover {
+      position: fixed; top: 58px; right: 20px; z-index: 30;
+      width: min(390px, calc(100vw - 40px)); max-height: 78vh; overflow: auto;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 18px;
+      padding: 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+    }
+    .popover.hidden, .hidden { display: none; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+    .status-note { font-family: system-ui, sans-serif; font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+    .shelf-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 7px;
+      font-family: system-ui, sans-serif; font-size: 13px;
+    }
+    .sheet {
+      max-width: 720px; margin: 84px auto 96px; padding: 36px 28px;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 24px; min-height: 68vh;
+    }
+    .stream p {
+      margin: 0 0 18px; padding: 8px 14px; border-radius: 12px;
+      border-right: 3px solid transparent; color: var(--muted);
+    }
+    .stream p.active { color: var(--ink); border-right-color: var(--accent); background: var(--active-bg); }
+    .single-card {
+      min-height: 46vh; display: flex; flex-direction: column; justify-content: center;
+      text-align: center; padding: 24px 8px; touch-action: pan-y; user-select: none;
+    }
+    .meta {
+      font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+    }
+    .progress { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 22px; }
+    .progress > div { height: 100%; width: 0%; background: var(--accent); }
+    textarea {
+      width: 100%; min-height: 88px; border-radius: 12px; padding: 10px;
+      background: var(--bg); color: var(--ink); border: 1px solid var(--line); font-size: 15px;
+    }
+    #errBanner {
+      position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 50;
+      background: #4a1c1c; color: #fff; padding: 10px 14px; border-radius: 12px;
+      font-family: monospace; font-size: 12px; display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">سُطور</div>
+    <div class="top-actions">
+      <button id="shelfBtn" type="button">الرفوف</button>
+      <button id="modeBtn" type="button">جملة واحدة</button>
+      <button id="toolsBtn" type="button">أدوات</button>
+    </div>
+  </header>
+
+  <aside id="shelfPopover" class="popover hidden">
+    <div class="row" style="justify-content:space-between;">
+      <strong>الرفوف والروايات</strong>
+      <div style="display:flex;gap:6px;">
+        <button id="importJsonBtn" type="button">استيراد</button>
+        <button id="exportBtn" type="button">تصدير</button>
+        <input id="jsonInput" type="file" accept=".json,application/json" hidden />
+      </div>
+    </div>
+    <div id="storageStatus" class="status-note">جاري فحص التخزين...</div>
+    <div class="row">
+      <select id="shelfFilter">
+        <option value="all">كل الرفوف</option>
+        <option value="reading">قيد القراءة</option>
+        <option value="novels">رواياتي</option>
+        <option value="favorites">مفضلة</option>
+        <option value="ocr">ممسوحة ضوئيًا</option>
+      </select>
+      <input id="fileInput" type="file" accept=".txt,.pdf,.png,.jpg,.jpeg,.webp" multiple hidden />
+      <button id="addBookBtn" type="button">+ إضافة رواية</button>
+    </div>
+    <div id="shelfList"></div>
+  </aside>
+
+  <aside id="toolsPopover" class="popover hidden">
+    <div class="row">
+      <select id="themeSelect" aria-label="السمة">
+        <option value="sepia">سيبيا دافئ</option>
+        <option value="day">نهار ناعم</option>
+        <option value="sage">أخضر مريمي</option>
+        <option value="lavender">بنفسجي غباري</option>
+        <option value="amber-sand">رمال كهرمانية</option>
+        <option value="terracotta-warm">طين دافئ</option>
+        <option value="night">ليلي رمادي</option>
+        <option value="forest-night">ليلي أخضر</option>
+        <option value="espresso-dark">إسبريسو داكن</option>
+        <option value="cocoa-ember">كاكاو جمري</option>
+        <option value="plum-velvet">برقوق مخملي</option>
+        <option value="obsidian-gold">أوبسيديان ذهبي</option>
+      </select>
+      <button id="fontMinus" type="button">أ-</button>
+      <button id="fontPlus" type="button">أ+</button>
+    </div>
+    <div class="row">
+      <label style="font-size:12px;color:var(--muted);"><input id="forceOcr" type="checkbox" /> فرض OCR لكل الصفحات</label>
+    </div>
+    <div class="row">
+      <label style="font-size:12px;color:var(--muted);">من <input id="fromPage" type="number" min="1" placeholder="الكل" style="width:68px" /></label>
+      <label style="font-size:12px;color:var(--muted);">إلى <input id="toPage" type="number" min="1" placeholder="الكل" style="width:68px" /></label>
+      <button id="speakBtn" type="button">صوت</button>
+      <button id="editBtn" type="button">تعديل السطر</button>
+    </div>
+    <div id="importProgress" class="status-note hidden"></div>
+    <button id="cancelOcrBtn" type="button" class="hidden" style="margin-bottom:8px;">إلغاء الاستخراج</button>
+    <div id="editBox" class="hidden">
+      <textarea id="editArea"></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button id="saveEditBtn" type="button">حفظ</button>
+        <button id="splitEditBtn" type="button">تقسيم</button>
+        <button id="deleteLineBtn" type="button">حذف</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="sheet">
+    <div class="meta">
+      <span id="bookTitle">ورقة تجريبية</span>
+      <span id="lineCounter">السطر 1 / 3</span>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <section id="streamView" class="stream"></section>
+    <section id="singleView" class="single-card hidden"><div id="singleText"></div></section>
+  </main>
+
+  <div id="errBanner"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+    const errBanner = document.getElementById("errBanner");
+    function showErr(msg) {
+      errBanner.style.display = "block";
+      errBanner.textContent = "خطأ: " + msg;
+    }
+    window.addEventListener("error", (e) => showErr(e.message || "خطأ غير متوقع"));
+    window.addEventListener("unhandledrejection", (e) => showErr(String(e.reason || e)));
+
+    const $ = (id) => document.getElementById(id);
+    const starterBook = {
+      id: "starter-paper", title: "ورقة تجريبية", shelf: "reading", index: 0, updatedAt: 0,
+      sentences: [
+        "هنا لا يزاحمك شيء؛ الورقة هادئة والسطر يترقّب عينيك.",
+        "كل رواية ترفعها تبقى في رفّها وتحفظ آخر سطر توقفت عنده.",
+        "اسحب لمتابعة القراءة بسلاسة، أو بدّل إلى جملة واحدة متى شئت."
+      ]
+    };
+
+    let prefs = { theme: "sepia", singleMode: false, fontSize: 23, activeId: starterBook.id, filter: "all" };
+    let books = [starterBook];
+    let current = { ...starterBook, sentences: [...starterBook.sentences] };
+    let cancelImport = false;
+
+    function saveLocal() {
+      try { localStorage.setItem("sotoor_prefs_v3", JSON.stringify(prefs)); } catch (_) {}
+      try { localStorage.setItem("sotoor_books_v3", JSON.stringify(books)); } catch (_) {
+        try {
+          const slim = books.map((b) => ({ ...b, sentences: b.sentences.slice(0, 2000) }));
+          localStorage.setItem("sotoor_books_v3", JSON.stringify(slim));
+        } catch (_) {}
+      }
+    }
+
+    function loadLocal() {
+      try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem("sotoor_prefs_v3") || "{}") }; } catch (_) {}
+      try {
+        const list = JSON.parse(localStorage.getItem("sotoor_books_v3") || "[]");
+        if (Array.isArray(list) && list.length) books = list;
+      } catch (_) {}
+    }
+
+    function splitLines(text) {
+      return text.replace(/\r\n/g, "\n").split(/(?<=[.!?؟…\n])\s+/).map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean);
+    }
+
+    function syncMeta() {
+      current.index = Math.max(0, Math.min(current.index, current.sentences.length - 1));
+      $("bookTitle").textContent = current.title;
+      $("lineCounter").textContent = `السطر ${current.index + 1} / ${current.sentences.length}`;
+      $("progressBar").style.width = `${((current.index + 1) / Math.max(1, current.sentences.length)) * 100}%`;
+      Array.from($("streamView").children).forEach((el, i) => el.classList.toggle("active", i === current.index));
+      $("singleText").textContent = current.sentences[current.index] || "";
+    }
+
+    function render(scroll = false) {
+      document.documentElement.setAttribute("data-theme", prefs.theme);
+      $("themeSelect").value = prefs.theme;
+      $("modeBtn").textContent = prefs.singleMode ? "متواصل" : "جملة واحدة";
+      $("streamView").classList.toggle("hidden", prefs.singleMode);
+      $("singleView").classList.toggle("hidden", !prefs.singleMode);
+      $("singleText").style.fontSize = `${prefs.fontSize + 5}px`;
+
+      $("streamView").innerHTML = "";
+      const frag = document.createDocumentFragment();
+      current.sentences.forEach((line, i) => {
+        const p = document.createElement("p");
+        p.textContent = line;
+        p.style.fontSize = `${prefs.fontSize}px`;
+        if (i === current.index) p.classList.add("active");
+        p.addEventListener("click", () => { current.index = i; syncMeta(); saveBook(current); });
+        frag.appendChild(p);
+      });
+      $("streamView").appendChild(frag);
+      syncMeta();
+      if (scroll && !prefs.singleMode) {
+        const el = $("streamView").children[current.index];
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function renderShelves() {
+      const list = books.filter((b) => prefs.filter === "all" || b.shelf === prefs.filter);
+      $("shelfList").innerHTML = list.map((b) => `
+        <div class="shelf-item">
+          <div>
+            <div><strong>${b.title}</strong></div>
+            <div style="font-size:11px;color:var(--muted)">السطر ${b.index + 1} من ${b.sentences.length}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" data-open="${b.id}">فتح</button>
+            ${b.id !== starterBook.id ? `<button type="button" data-del="${b.id}">حذف</button>` : ""}
+          </div>
+        </div>
+      `).join("") || '<div style="font-size:12px;color:var(--muted)">لا توجد روايات.</div>';
+    }
+
+    async function saveBook(book) {
+      book.updatedAt = Date.now();
+      const idx = books.findIndex((b) => b.id === book.id);
+      if (idx >= 0) books[idx] = { ...book };
+      else books.unshift({ ...book });
+      prefs.activeId = book.id;
+      saveLocal();
+      $("storageStatus").textContent = `التخزين المحلي نشط • عدد الكتب: ${books.length}`;
+      renderShelves();
+    }
+
+    $("shelfBtn").onclick = () => { $("toolsPopover").classList.add("hidden"); $("shelfPopover").classList.toggle("hidden"); renderShelves(); };
+    $("toolsBtn").onclick = () => { $("shelfPopover").classList.add("hidden"); $("toolsPopover").classList.toggle("hidden"); };
+    $("addBookBtn").onclick = () => $("fileInput").click();
+    $("modeBtn").onclick = () => { prefs.singleMode = !prefs.singleMode; render(true); saveBook(current); };
+    $("themeSelect").onchange = (e) => { prefs.theme = e.target.value; render(); saveBook(current); };
+    $("shelfFilter").onchange = (e) => { prefs.filter = e.target.value; renderShelves(); };
+    $("fontMinus").onclick = () => { prefs.fontSize = Math.max(17, prefs.fontSize - 2); render(); saveLocal(); };
+    $("fontPlus").onclick = () => { prefs.fontSize = Math.min(38, prefs.fontSize + 2); render(); saveLocal(); };
+    $("cancelOcrBtn").onclick = () => { cancelImport = true; };
+
+    $("shelfList").addEventListener("click", (e) => {
+      const openId = e.target.getAttribute("data-open");
+      const delId = e.target.getAttribute("data-del");
+      if (openId) {
+        const b = books.find((x) => x.id === openId);
+        if (b) { current = { ...b, sentences: [...b.sentences] }; prefs.activeId = b.id; saveLocal(); $("shelfPopover").classList.add("hidden"); render(true); }
+      } else if (delId) {
+        books = books.filter((x) => x.id !== delId);
+        if (current.id === delId) current = books[0] ? { ...books[0], sentences: [...books[0].sentences] } : { ...starterBook };
+        saveLocal(); renderShelves(); render(true);
+      }
+    });
+
+    $("editBtn").onclick = () => { $("editBox").classList.toggle("hidden"); $("editArea").value = current.sentences[current.index] || ""; };
+    $("saveEditBtn").onclick = () => { current.sentences[current.index] = $("editArea").value.trim() || current.sentences[current.index]; $("editBox").classList.add("hidden"); render(); saveBook(current); };
+    $("splitEditBtn").onclick = () => { const parts = splitLines($("editArea").value); if (parts.length) { current.sentences.splice(current.index, 1, ...parts); $("editBox").classList.add("hidden"); render(); saveBook(current); } };
+    $("deleteLineBtn").onclick = () => { if (current.sentences.length > 1) { current.sentences.splice(current.index, 1); $("editBox").classList.add("hidden"); render(); saveBook(current); } };
+
+    let speaking = false;
+    function speakLoop() {
+      if (!speaking || !("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(current.sentences[current.index]);
+      u.lang = "ar";
+      u.onend = () => {
+        if (!speaking) return;
+        if (current.index < current.sentences.length - 1) { current.index++; render(true); saveBook(current); speakLoop(); }
+        else speaking = false;
+      };
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    }
+    $("speakBtn").onclick = () => { speaking = !speaking; if (speaking) speakLoop(); else speechSynthesis.cancel(); };
+
+    $("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify({ prefs, books }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "sotoor-shelves.json"; a.click();
+    };
+    $("importJsonBtn").onclick = () => $("jsonInput").click();
+    $("jsonInput").onchange = async (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const data = JSON.parse(await f.text());
+      if (Array.isArray(data.books) && data.books.length) { books = data.books; current = { ...books[0] }; saveLocal(); renderShelves(); render(true); }
+      e.target.value = "";
+    };
+
+    $("fileInput").onchange = async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      cancelImport = false;
+      const prog = $("importProgress");
+      $("shelfPopover").classList.add("hidden");
+      $("toolsPopover").classList.remove("hidden");
+      prog.classList.remove("hidden");
+      $("cancelOcrBtn").classList.remove("hidden");
+      prog.textContent = "جاري قراءة الملف...";
+
+      let text = "", usedOcr = false, worker = null;
+      const forceOcr = $("forceOcr").checked;
+      const first = files[0];
+      try {
+        const getWorker = async () => {
+          if (!worker && window.Tesseract) {
+            prog.textContent = "تهيئة OCR العربي...";
+            worker = await Tesseract.createWorker("ara");
+          }
+          return worker;
+        };
+        if (first.name.toLowerCase().endsWith(".txt")) {
+          text = await first.text();
+        } else if (first.name.toLowerCase().endsWith(".pdf") && window.pdfjsLib) {
+          const pdf = await pdfjsLib.getDocument({ data: await first.arrayBuffer() }).promise;
+          const from = Math.max(1, Number($("fromPage").value) || 1);
+          const to = Math.min(pdf.numPages, Number($("toPage").value) || pdf.numPages);
+          for (let p = from; p <= to && !cancelImport; p++) {
+            prog.textContent = `صفحة ${p} من ${to}...`;
+            const page = await pdf.getPage(p);
+            let t = forceOcr ? "" : (await page.getTextContent()).items.map((i) => i.str).join(" ").trim();
+            if ((forceOcr || t.length < 25) && window.Tesseract) {
+              usedOcr = true;
+              const w = await getWorker();
+              const vp = page.getViewport({ scale: 1.8 });
+              const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+              await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+              t = (await w.recognize(c)).data?.text || "";
+            }
+            text += "\n\n" + t;
+          }
+        } else if (files.every((f) => f.type.startsWith("image/"))) {
+          usedOcr = true;
+          const w = await getWorker();
+          for (let i = 0; i < files.length && !cancelImport; i++) {
+            prog.textContent = `صورة ${i + 1} من ${files.length}...`;
+            const url = URL.createObjectURL(files[i]);
+            t = (await w.recognize(url)).data?.text || "";
+            URL.revokeObjectURL(url);
+            text += "\n\n" + t;
+          }
+        }
+      } catch (err) {
+        showErr(err.message || String(err));
+      } finally {
+        if (worker) await worker.terminate();
+        $("cancelOcrBtn").classList.add("hidden");
+      }
+
+      const lines = splitLines(text);
+      if (lines.length && !cancelImport) {
+        const title = files.length > 1 ? `صور مجمّعة (${files.length})` : first.name;
+        current = { id: "book-" + Date.now(), title, shelf: usedOcr ? "ocr" : "novels", index: 0, sentences: lines, updatedAt: Date.now() };
+        await saveBook(current);
+        $("toolsPopover").classList.add("hidden");
+        render(true);
+        prog.textContent = `تم حفظ «${title}» (${lines.length} سطر).`;
+      } else {
+        prog.textContent = cancelImport ? "تم الإلغاء." : "لم يتم استخراج نص.";
+      }
+      e.target.value = "";
+    };
+
+    loadLocal();
+    current = books.find((b) => b.id === prefs.activeId) || books[0] || starterBook;
+    $("storageStatus").textContent = `التخزين المحلي نشط • عدد الكتب: ${books.length}`;
+    renderShelves();
+    render(false);
+  </script>
+</body>
+</html>
